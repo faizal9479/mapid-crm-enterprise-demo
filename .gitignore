@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.vercel/
+*.sqlite3*
+*.db
+__pycache__/
+*.pyc
+demo-credentials.txt
+.mapid-dev/
+.venv/

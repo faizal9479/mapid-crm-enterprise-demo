@@ -1,0 +1,3043 @@
+{
+  "source_revision": "2026-12-25T10:26:49.513Z",
+  "source_headers": [
+    "Rule ID",
+    "Rule status",
+    "Country",
+    "Service",
+    "Programme / pathway",
+    "University / scope",
+    "Intake / scope notes",
+    "Qualification required",
+    "Marks basis",
+    "Minimum academic %",
+    "Minimum Plus Two English %",
+    "Minimum age",
+    "Maximum age",
+    "Maximum study gap (years)",
+    "Maximum backlogs",
+    "Minimum work experience (years)",
+    "Minimum diploma duration (years)",
+    "Minimum degree duration (years)",
+    "Maths required",
+    "Excluded Plus Two board",
+    "Allowed qualification codes (;)",
+    "Allowed university names (;)",
+    "English language policy",
+    "Minimum IELTS overall",
+    "Minimum IELTS each band",
+    "Minimum German CEFR",
+    "Credential recognition required",
+    "Minimum budget INR",
+    "Other manual checks",
+    "Customer conditions / documents / next steps",
+    "Official source URL",
+    "Effective / verified from",
+    "Review due / expires",
+    "Approved by",
+    "Internal notes / legacy source",
+    "Rule readiness"
+  ],
+  "rows": [
+    {
+      "source_row": 7,
+      "values": [
+        "RULE-001",
+        "Draft",
+        "Germany",
+        "Germany Opportunity Card",
+        "Academic qualification route (legacy draft)",
+        "",
+        "",
+        "Bachelor or Master",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "Yes",
+        "",
+        "Counsellor review required",
+        "Verify current official Opportunity Card route, qualification recognition, language, points and funds before approval.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 8,
+      "values": [
+        "RULE-002",
+        "Draft",
+        "Germany",
+        "Germany Opportunity Card",
+        "Vocational qualification route (legacy draft)",
+        "",
+        "",
+        "Diploma",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "3",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "Yes",
+        "",
+        "Counsellor review required",
+        "Historical duration threshold only; confirm current official requirements, points, recognition and language.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 9,
+      "values": [
+        "RULE-003",
+        "Draft",
+        "Malaysia",
+        "Study Abroad",
+        "MBA General / PG (legacy draft)",
+        "",
+        "",
+        "Bachelor or Master",
+        "Highest completed",
+        "50",
+        "",
+        "",
+        "35",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "Counsellor review required",
+        "Historical programme thresholds. Confirm university, intake, admission, English and all funding/benefit claims.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 10,
+      "values": [
+        "RULE-004",
+        "Draft",
+        "Malaysia",
+        "Study Abroad",
+        "Diploma + UG hotel management (legacy draft)",
+        "",
+        "",
+        "Plus Two",
+        "Plus Two",
+        "50",
+        "",
+        "",
+        "26",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "Counsellor review required",
+        "Historical programme thresholds; verify institution and progression route.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 11,
+      "values": [
+        "RULE-005",
+        "Draft",
+        "Malaysia",
+        "Study Abroad",
+        "Diploma hotel management (legacy draft)",
+        "",
+        "",
+        "SSLC",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "Counsellor review required",
+        "Confirm actual institution, school qualification and admissions criteria.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 12,
+      "values": [
+        "RULE-006",
+        "Draft",
+        "Germany",
+        "Study Abroad",
+        "PG – Public University / Free Education",
+        "",
+        "",
+        "Bachelor or Master",
+        "Bachelor",
+        "60",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "Yes",
+        "",
+        "Counsellor review required",
+        "MAPID internal counselling priority (not admission approval): verified bachelor marks or official equivalent ≥60% for Public PG. Prefer 4+ year bachelor or bachelor plus completed master; 3-year bachelor also considered. Below 60%, assess Public UG separately. Do not automatically exclude by age, gap or backlog history. For initial English-taught counselling, plan IELTS; verify programme-specific accepted proof, APS applicability, subject/credits, institution recognition and requirements. German grade estimate depends on official grading scale. GMAT/TestAS only if specific route requires it.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 13,
+      "values": [
+        "RULE-007",
+        "Draft",
+        "Germany",
+        "Study Abroad",
+        "UG – Public University / Free Education",
+        "",
+        "",
+        "Plus Two",
+        "Plus Two",
+        "70",
+        "",
+        "",
+        "21",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Yes",
+        "NIOS",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "Yes",
+        "",
+        "Counsellor review required",
+        "Backup option for a candidate below MAPID PG priority; separate UG assessment is required. Historical 70%, age 21, maths and NIOS values are unverified legacy inputs, not confirmed rules. Verify route, university, school credentials, APS applicability, subject, language and all current requirements before approval.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 14,
+      "values": [
+        "RULE-008",
+        "Draft",
+        "Germany",
+        "Professional Recognition",
+        "Healthcare / licensing assessment (legacy draft)",
+        "",
+        "",
+        "Bachelor or Master",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "None",
+        "Yes",
+        "",
+        "Counsellor review required",
+        "Occupation-specific, authority-specific recognition and language rules require specialist review.",
+        "",
+        "",
+        "",
+        "",
+        "Internal legacy workbook (unverified; not an official source). https://docs.google.com/spreadsheets/d/11IGK4vvrYYfmrjQ1C-Bfr67hTP86RV-IwpI31slqrhg/edit",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 15,
+      "values": [
+        "RULE-009",
+        "Draft",
+        "UK",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 16,
+      "values": [
+        "RULE-010",
+        "Draft",
+        "France",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 17,
+      "values": [
+        "RULE-011",
+        "Draft",
+        "Canada",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 18,
+      "values": [
+        "RULE-012",
+        "Draft",
+        "USA",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 19,
+      "values": [
+        "RULE-013",
+        "Draft",
+        "Australia",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 20,
+      "values": [
+        "RULE-014",
+        "Draft",
+        "New Zealand",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 21,
+      "values": [
+        "RULE-015",
+        "Draft",
+        "Ireland",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 22,
+      "values": [
+        "RULE-016",
+        "Draft",
+        "Germany",
+        "Study Abroad",
+        "PG – Private University",
+        "",
+        "",
+        "Bachelor or Master",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify university-specific admission, degree recognition, subject, English proof, fees and APS applicability. No general marks threshold configured.",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 23,
+      "values": [
+        "RULE-017",
+        "Draft",
+        "Germany Vocational",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 24,
+      "values": [
+        "RULE-018",
+        "Draft",
+        "Austria Public",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 25,
+      "values": [
+        "RULE-019",
+        "Draft",
+        "Austria Private",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 26,
+      "values": [
+        "RULE-020",
+        "Draft",
+        "Austria Vocational",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 27,
+      "values": [
+        "RULE-021",
+        "Draft",
+        "Netherlands",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 28,
+      "values": [
+        "RULE-022",
+        "Draft",
+        "Italy",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 29,
+      "values": [
+        "RULE-023",
+        "Draft",
+        "Sweden",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 30,
+      "values": [
+        "RULE-024",
+        "Draft",
+        "Finland",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 31,
+      "values": [
+        "RULE-025",
+        "Draft",
+        "Denmark",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 32,
+      "values": [
+        "RULE-026",
+        "Draft",
+        "Poland",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 33,
+      "values": [
+        "RULE-027",
+        "Draft",
+        "Latvia",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 34,
+      "values": [
+        "RULE-028",
+        "Draft",
+        "Lithuania",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 35,
+      "values": [
+        "RULE-029",
+        "Draft",
+        "Malta",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 36,
+      "values": [
+        "RULE-030",
+        "Draft",
+        "Czech Republic",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 37,
+      "values": [
+        "RULE-031",
+        "Draft",
+        "Hungary",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 38,
+      "values": [
+        "RULE-032",
+        "Draft",
+        "Switzerland",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 39,
+      "values": [
+        "RULE-033",
+        "Draft",
+        "Spain",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 40,
+      "values": [
+        "RULE-034",
+        "Draft",
+        "Belgium",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 41,
+      "values": [
+        "RULE-035",
+        "Draft",
+        "Cyprus",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 42,
+      "values": [
+        "RULE-036",
+        "Draft",
+        "Dubai",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 43,
+      "values": [
+        "RULE-037",
+        "Draft",
+        "Singapore",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 44,
+      "values": [
+        "RULE-038",
+        "Draft",
+        "Mauritius",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 45,
+      "values": [
+        "RULE-039",
+        "Draft",
+        "Georgia",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 46,
+      "values": [
+        "RULE-040",
+        "Draft",
+        "China",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 47,
+      "values": [
+        "RULE-041",
+        "Draft",
+        "Japan",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 48,
+      "values": [
+        "RULE-042",
+        "Draft",
+        "SouthKorea",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 49,
+      "values": [
+        "RULE-043",
+        "Draft",
+        "Norway",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 50,
+      "values": [
+        "RULE-044",
+        "Draft",
+        "Portugal",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 51,
+      "values": [
+        "RULE-045",
+        "Draft",
+        "Germany Ausbilding",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 52,
+      "values": [
+        "RULE-046",
+        "Draft",
+        "Saudi Arabia",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 53,
+      "values": [
+        "RULE-047",
+        "Draft",
+        "Malaysia",
+        "Study Abroad",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Country/service placeholder from existing dropdown; define exact programme and current approved conditions.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 54,
+      "values": [
+        "RULE-048",
+        "Draft",
+        "Germany",
+        "Vocational Training / Ausbildung",
+        "Ausbildung – Vocational Training",
+        "",
+        "",
+        "Manual review",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify vocational programme, employer/training contract, school or professional qualification, German language, funds and applicable visa requirements.",
+        "",
+        "",
+        "",
+        "",
+        "Service placeholder; no approved requirements entered.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 55,
+      "values": [
+        "RULE-049",
+        "Draft",
+        "Germany",
+        "Tourist Visa",
+        "Tourist visa",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Service placeholder; no approved requirements entered.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 56,
+      "values": [
+        "RULE-050",
+        "Draft",
+        "Germany",
+        "Job / Work Visa",
+        "Work visa",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Service placeholder; no approved requirements entered.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 57,
+      "values": [
+        "RULE-051",
+        "Draft",
+        "UK",
+        "Visa Support Only",
+        "Visa support",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Service placeholder; no approved requirements entered.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 58,
+      "values": [
+        "RULE-052",
+        "Draft",
+        "Germany",
+        "Study Abroad",
+        "UG – Private University",
+        "",
+        "",
+        "Manual review",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify accepted school qualification, university-specific admission, English proof, fees and APS applicability.",
+        "",
+        "",
+        "",
+        "",
+        "MAPID requested pathway; conditions pending confirmation with current official source. Draft only.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 59,
+      "values": [
+        "RULE-053",
+        "Draft",
+        "Germany",
+        "Study Abroad",
+        "PhD / Doctoral Studies",
+        "",
+        "",
+        "Manual review",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify prior degree and research fit, supervisor or doctoral admission route, funding and institution-specific language evidence.",
+        "",
+        "",
+        "",
+        "",
+        "MAPID requested pathway; conditions pending confirmation with current official source. Draft only.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 60,
+      "values": [
+        "RULE-054",
+        "Draft",
+        "Germany",
+        "FSJ / BFD",
+        "FSJ / BFD – Voluntary Service",
+        "",
+        "",
+        "Manual review",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify placement, programme-specific age and language conditions, agreement, funding and applicable visa route.",
+        "",
+        "",
+        "",
+        "",
+        "MAPID requested pathway; conditions pending confirmation with current official source. Draft only.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 61,
+      "values": [
+        "RULE-055",
+        "Draft",
+        "Germany",
+        "Au Pair",
+        "Au Pair",
+        "",
+        "",
+        "Manual review",
+        "None",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Manual review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Counsellor review required",
+        "Verify host family, agreement, relevant age and German language conditions, insurance and applicable visa route.",
+        "",
+        "",
+        "",
+        "",
+        "MAPID requested pathway; conditions pending confirmation with current official source. Draft only.",
+        "DRAFT - not evaluated"
+      ]
+    },
+    {
+      "source_row": 62,
+      "values": [
+        "RULE-056"
+      ]
+    },
+    {
+      "source_row": 63,
+      "values": [
+        "RULE-057"
+      ]
+    },
+    {
+      "source_row": 64,
+      "values": [
+        "RULE-058"
+      ]
+    },
+    {
+      "source_row": 65,
+      "values": [
+        "RULE-059"
+      ]
+    },
+    {
+      "source_row": 66,
+      "values": [
+        "RULE-060"
+      ]
+    },
+    {
+      "source_row": 67,
+      "values": [
+        "RULE-061"
+      ]
+    },
+    {
+      "source_row": 68,
+      "values": [
+        "RULE-062"
+      ]
+    },
+    {
+      "source_row": 69,
+      "values": [
+        "RULE-063"
+      ]
+    },
+    {
+      "source_row": 70,
+      "values": [
+        "RULE-064"
+      ]
+    },
+    {
+      "source_row": 71,
+      "values": [
+        "RULE-065"
+      ]
+    },
+    {
+      "source_row": 72,
+      "values": [
+        "RULE-066"
+      ]
+    },
+    {
+      "source_row": 73,
+      "values": [
+        "RULE-067"
+      ]
+    },
+    {
+      "source_row": 74,
+      "values": [
+        "RULE-068"
+      ]
+    },
+    {
+      "source_row": 75,
+      "values": [
+        "RULE-069"
+      ]
+    },
+    {
+      "source_row": 76,
+      "values": [
+        "RULE-070"
+      ]
+    },
+    {
+      "source_row": 77,
+      "values": [
+        "RULE-071"
+      ]
+    },
+    {
+      "source_row": 78,
+      "values": [
+        "RULE-072"
+      ]
+    },
+    {
+      "source_row": 79,
+      "values": [
+        "RULE-073"
+      ]
+    },
+    {
+      "source_row": 80,
+      "values": [
+        "RULE-074"
+      ]
+    },
+    {
+      "source_row": 81,
+      "values": [
+        "RULE-075"
+      ]
+    },
+    {
+      "source_row": 82,
+      "values": [
+        "RULE-076"
+      ]
+    },
+    {
+      "source_row": 83,
+      "values": [
+        "RULE-077"
+      ]
+    },
+    {
+      "source_row": 84,
+      "values": [
+        "RULE-078"
+      ]
+    },
+    {
+      "source_row": 85,
+      "values": [
+        "RULE-079"
+      ]
+    },
+    {
+      "source_row": 86,
+      "values": [
+        "RULE-080"
+      ]
+    },
+    {
+      "source_row": 87,
+      "values": [
+        "RULE-081"
+      ]
+    },
+    {
+      "source_row": 88,
+      "values": [
+        "RULE-082"
+      ]
+    },
+    {
+      "source_row": 89,
+      "values": [
+        "RULE-083"
+      ]
+    },
+    {
+      "source_row": 90,
+      "values": [
+        "RULE-084"
+      ]
+    },
+    {
+      "source_row": 91,
+      "values": [
+        "RULE-085"
+      ]
+    },
+    {
+      "source_row": 92,
+      "values": [
+        "RULE-086"
+      ]
+    },
+    {
+      "source_row": 93,
+      "values": [
+        "RULE-087"
+      ]
+    },
+    {
+      "source_row": 94,
+      "values": [
+        "RULE-088"
+      ]
+    },
+    {
+      "source_row": 95,
+      "values": [
+        "RULE-089"
+      ]
+    },
+    {
+      "source_row": 96,
+      "values": [
+        "RULE-090"
+      ]
+    },
+    {
+      "source_row": 97,
+      "values": [
+        "RULE-091"
+      ]
+    },
+    {
+      "source_row": 98,
+      "values": [
+        "RULE-092"
+      ]
+    },
+    {
+      "source_row": 99,
+      "values": [
+        "RULE-093"
+      ]
+    },
+    {
+      "source_row": 100,
+      "values": [
+        "RULE-094"
+      ]
+    },
+    {
+      "source_row": 101,
+      "values": [
+        "RULE-095"
+      ]
+    },
+    {
+      "source_row": 102,
+      "values": [
+        "RULE-096"
+      ]
+    },
+    {
+      "source_row": 103,
+      "values": [
+        "RULE-097"
+      ]
+    },
+    {
+      "source_row": 104,
+      "values": [
+        "RULE-098"
+      ]
+    },
+    {
+      "source_row": 105,
+      "values": [
+        "RULE-099"
+      ]
+    },
+    {
+      "source_row": 106,
+      "values": [
+        "RULE-100"
+      ]
+    },
+    {
+      "source_row": 107,
+      "values": [
+        "RULE-101"
+      ]
+    },
+    {
+      "source_row": 108,
+      "values": [
+        "RULE-102"
+      ]
+    },
+    {
+      "source_row": 109,
+      "values": [
+        "RULE-103"
+      ]
+    },
+    {
+      "source_row": 110,
+      "values": [
+        "RULE-104"
+      ]
+    },
+    {
+      "source_row": 111,
+      "values": [
+        "RULE-105"
+      ]
+    },
+    {
+      "source_row": 112,
+      "values": [
+        "RULE-106"
+      ]
+    },
+    {
+      "source_row": 113,
+      "values": [
+        "RULE-107"
+      ]
+    },
+    {
+      "source_row": 114,
+      "values": [
+        "RULE-108"
+      ]
+    },
+    {
+      "source_row": 115,
+      "values": [
+        "RULE-109"
+      ]
+    },
+    {
+      "source_row": 116,
+      "values": [
+        "RULE-110"
+      ]
+    },
+    {
+      "source_row": 117,
+      "values": [
+        "RULE-111"
+      ]
+    },
+    {
+      "source_row": 118,
+      "values": [
+        "RULE-112"
+      ]
+    },
+    {
+      "source_row": 119,
+      "values": [
+        "RULE-113"
+      ]
+    },
+    {
+      "source_row": 120,
+      "values": [
+        "RULE-114"
+      ]
+    },
+    {
+      "source_row": 121,
+      "values": [
+        "RULE-115"
+      ]
+    },
+    {
+      "source_row": 122,
+      "values": [
+        "RULE-116"
+      ]
+    },
+    {
+      "source_row": 123,
+      "values": [
+        "RULE-117"
+      ]
+    },
+    {
+      "source_row": 124,
+      "values": [
+        "RULE-118"
+      ]
+    },
+    {
+      "source_row": 125,
+      "values": [
+        "RULE-119"
+      ]
+    },
+    {
+      "source_row": 126,
+      "values": [
+        "RULE-120"
+      ]
+    },
+    {
+      "source_row": 127,
+      "values": [
+        "RULE-121"
+      ]
+    },
+    {
+      "source_row": 128,
+      "values": [
+        "RULE-122"
+      ]
+    },
+    {
+      "source_row": 129,
+      "values": [
+        "RULE-123"
+      ]
+    },
+    {
+      "source_row": 130,
+      "values": [
+        "RULE-124"
+      ]
+    },
+    {
+      "source_row": 131,
+      "values": [
+        "RULE-125"
+      ]
+    },
+    {
+      "source_row": 132,
+      "values": [
+        "RULE-126"
+      ]
+    },
+    {
+      "source_row": 133,
+      "values": [
+        "RULE-127"
+      ]
+    },
+    {
+      "source_row": 134,
+      "values": [
+        "RULE-128"
+      ]
+    },
+    {
+      "source_row": 135,
+      "values": [
+        "RULE-129"
+      ]
+    },
+    {
+      "source_row": 136,
+      "values": [
+        "RULE-130"
+      ]
+    },
+    {
+      "source_row": 137,
+      "values": [
+        "RULE-131"
+      ]
+    },
+    {
+      "source_row": 138,
+      "values": [
+        "RULE-132"
+      ]
+    },
+    {
+      "source_row": 139,
+      "values": [
+        "RULE-133"
+      ]
+    },
+    {
+      "source_row": 140,
+      "values": [
+        "RULE-134"
+      ]
+    },
+    {
+      "source_row": 141,
+      "values": [
+        "RULE-135"
+      ]
+    },
+    {
+      "source_row": 142,
+      "values": [
+        "RULE-136"
+      ]
+    },
+    {
+      "source_row": 143,
+      "values": [
+        "RULE-137"
+      ]
+    },
+    {
+      "source_row": 144,
+      "values": [
+        "RULE-138"
+      ]
+    },
+    {
+      "source_row": 145,
+      "values": [
+        "RULE-139"
+      ]
+    },
+    {
+      "source_row": 146,
+      "values": [
+        "RULE-140"
+      ]
+    },
+    {
+      "source_row": 147,
+      "values": [
+        "RULE-141"
+      ]
+    },
+    {
+      "source_row": 148,
+      "values": [
+        "RULE-142"
+      ]
+    },
+    {
+      "source_row": 149,
+      "values": [
+        "RULE-143"
+      ]
+    },
+    {
+      "source_row": 150,
+      "values": [
+        "RULE-144"
+      ]
+    },
+    {
+      "source_row": 151,
+      "values": [
+        "RULE-145"
+      ]
+    },
+    {
+      "source_row": 152,
+      "values": [
+        "TEST-1",
+        "Test",
+        "TRAINING ONLY",
+        "Study Abroad",
+        "Academic match example",
+        "Fictional test only",
+        "",
+        "Bachelor",
+        "Bachelor",
+        "60",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No test specified",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "None",
+        "Synthetic example. Do not share as real advice.",
+        "",
+        "",
+        "",
+        "",
+        "TRAINING ONLY - not any country or institution's criteria.",
+        "TEST ONLY"
+      ]
+    },
+    {
+      "source_row": 153,
+      "values": [
+        "TEST-2",
+        "Test",
+        "TRAINING ONLY",
+        "Study Abroad",
+        "IELTS condition example",
+        "Fictional test only",
+        "",
+        "Bachelor",
+        "Bachelor",
+        "60",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "IELTS required",
+        "6.5",
+        "6",
+        "None",
+        "No",
+        "",
+        "None",
+        "Synthetic example. Do not share as real advice.",
+        "",
+        "",
+        "",
+        "",
+        "TRAINING ONLY - not any country or institution's criteria.",
+        "TEST ONLY"
+      ]
+    },
+    {
+      "source_row": 154,
+      "values": [
+        "TEST-3",
+        "Test",
+        "TRAINING ONLY",
+        "Study Abroad",
+        "Marks not matched example",
+        "Fictional test only",
+        "",
+        "Bachelor",
+        "Bachelor",
+        "75",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No test specified",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "None",
+        "Synthetic example. Do not share as real advice.",
+        "",
+        "",
+        "",
+        "",
+        "TRAINING ONLY - not any country or institution's criteria.",
+        "TEST ONLY"
+      ]
+    },
+    {
+      "source_row": 155,
+      "values": [
+        "TEST-4",
+        "Test",
+        "TRAINING ONLY",
+        "Study Abroad",
+        "Missing age example",
+        "Fictional test only",
+        "",
+        "Bachelor",
+        "Bachelor",
+        "60",
+        "",
+        "",
+        "35",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No test specified",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "None",
+        "Synthetic example. Do not share as real advice.",
+        "",
+        "",
+        "",
+        "",
+        "TRAINING ONLY - not any country or institution's criteria.",
+        "TEST ONLY"
+      ]
+    },
+    {
+      "source_row": 156,
+      "values": [
+        "TEST-5",
+        "Test",
+        "TRAINING ONLY",
+        "Study Abroad",
+        "Manual check example",
+        "Fictional test only",
+        "",
+        "Bachelor",
+        "Bachelor",
+        "60",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No test specified",
+        "",
+        "",
+        "None",
+        "No",
+        "",
+        "Counsellor review required",
+        "Synthetic example. Do not share as real advice.",
+        "",
+        "",
+        "",
+        "",
+        "TRAINING ONLY - not any country or institution's criteria.",
+        "TEST ONLY"
+      ]
+    }
+  ]
+}

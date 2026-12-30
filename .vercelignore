@@ -1,0 +1,8 @@
+.env*
+*.sqlite3*
+*.db
+demo-credentials.txt
+test_*.py
+__pycache__/
+.venv/
+.git/
