@@ -24,21 +24,35 @@ def seed():
   else:db.execute('INSERT INTO staff_jobs VALUES(?,?,?)',(user,'mapid',job))
  db.commit();data=db.serialize();db.close();return data
 class CloudConnection:
- def __init__(self,url):
+ def __init__(self,url,write=True):
   import psycopg
   self.pg=psycopg.connect(url,connect_timeout=8,sslmode="require")
   self.db=None
+  self.write=write
   try:
-   self.pg.execute("SET LOCAL lock_timeout = '8s'")
-   self.pg.execute("SET LOCAL statement_timeout = '15s'")
-   self.pg.execute('SELECT pg_advisory_xact_lock(914043)')
-   self.pg.execute('CREATE TABLE IF NOT EXISTS mapid_demo_state (id INTEGER PRIMARY KEY CHECK(id=1), payload BYTEA NOT NULL)')
-   row=self.pg.execute('SELECT payload FROM mapid_demo_state WHERE id=1 FOR UPDATE').fetchone()
+   # Read-only requests take a consistent committed snapshot without blocking writers.
+   query='SELECT payload FROM mapid_demo_state WHERE id=1'+(' FOR UPDATE' if write else '')
+   try:
+    if write:self.pg.execute("SET LOCAL lock_timeout = '8s'")
+    row=self.pg.execute(query).fetchone()
+   except Exception as exc:
+    if getattr(exc,'sqlstate',None)!='42P01':raise
+    self.pg.rollback();row=None
    if row is None:
-    payload=seed();self.pg.execute('INSERT INTO mapid_demo_state(id,payload) VALUES(1,%s)',(payload,))
+    # Only initial setup needs the advisory lock and schema creation.
+    self.pg.rollback()
+    self.pg.execute("SET LOCAL lock_timeout = '8s'")
+    self.pg.execute('SELECT pg_advisory_xact_lock(914043)')
+    self.pg.execute('CREATE TABLE IF NOT EXISTS mapid_demo_state (id INTEGER PRIMARY KEY CHECK(id=1), payload BYTEA NOT NULL)')
+    row=self.pg.execute('SELECT payload FROM mapid_demo_state WHERE id=1 FOR UPDATE').fetchone()
+    if row is None:
+     payload=seed();self.pg.execute('INSERT INTO mapid_demo_state(id,payload) VALUES(1,%s)',(payload,))
+    else:payload=bytes(row[0])
+    self.write=True
    else:payload=bytes(row[0])
    self.db=sqlite3.connect(':memory:');self.db.deserialize(payload);self.db.row_factory=sqlite3.Row
    self.db.execute('PRAGMA foreign_keys=ON')
+   if not self.write:self.db.execute('PRAGMA query_only=ON')
    self.base_changes=self.db.total_changes
    self.initial=row is None
   except BaseException:
@@ -51,7 +65,8 @@ class CloudConnection:
   # Preserve SQLite handler's deliberate intermediate commits (login throttle)
   # while retaining the global DB lock until the request completes.
   self.db.commit()
-  if self.initial or self.db.total_changes!=self.base_changes:
+  if self.db.total_changes!=self.base_changes:
+   if not self.write:raise sqlite3.OperationalError('Read-only request attempted to modify database')
    payload=self.db.serialize()
    if len(payload)>MAX_BYTES:raise sqlite3.OperationalError('Demo database storage limit exceeded')
    self.pg.execute('UPDATE mapid_demo_state SET payload=%s WHERE id=1',(payload,))

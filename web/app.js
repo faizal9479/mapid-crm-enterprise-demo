@@ -33,7 +33,7 @@ function login(){
  document.title='MAPID CRM · Sign in';
  const c=workspaces.find(x=>x.id==='mapid')||workspaces[0];if(!c){root.innerHTML='<p>No active workspaces.</p>';return}
  const loginForm=recoveryStep==='request'?'<h2>Forgot password?</h2><p class="muted">Enter your registered staff email to receive a six-digit code.</p>'+notice()+'<form data-form="recovery-request">'+field('email','Registered email','email','autocomplete="username" value="'+e(recoveryEmail)+'"')+button('Send email OTP')+'</form><button type="button" class="ghost" data-action="recovery-back">Back to sign in</button>':recoveryStep==='reset'?'<h2>Reset password</h2><p class="muted">Enter the code sent to '+e(recoveryEmail)+'. Valid for 10 minutes.</p>'+notice()+'<form data-form="recovery-reset">'+field('otp','Email verification code','text','inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}"')+passwordFields()+button('Reset password')+'</form><button type="button" class="ghost" data-action="recovery-resend">Resend code</button> <button type="button" class="ghost" data-action="recovery-back">Back to sign in</button>':'<h2>Sign in to MAPID</h2><p class="muted">Use your assigned staff email and password.</p>'+notice()+'<form data-form="login">'+field('email','Email address','email','autocomplete="username"')+'<label>Password<div class="passwrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" data-action="show-password" class="ghost">Show</button></div></label>'+button('Sign in')+'</form><button type="button" class="ghost" data-action="forgot-password">Forgot password?</button>';
- root.innerHTML='<div class="login" style="--accent:'+e(c.accent)+'"><section class="hero" style="--photo:url(/assets/'+e(c.hero)+')"><div class="hero-shade"></div><div class="hero-top"><span class="platform-mark">MAPID<span> CRM</span></span><span class="sample">LOCAL DEMO</span></div><div class="hero-copy"><h1>MAPID Enterprise CRM</h1><p>One workspace for all your services.</p></div></section><section class="login-side"><div class="login-inner">'+brand(c)+loginForm+'<p class="footnote">Fictional records only · Private local preview</p></div></section></div>';
+ root.innerHTML='<div class="login" style="--accent:'+e(c.accent)+'"><section class="hero" style="--photo:url(/assets/'+e(c.hero)+')"><div class="hero-shade"></div><div class="hero-top"><span class="platform-mark">MAPID<span> CRM</span></span><span class="sample">CLOUD DEMO</span></div><div class="hero-copy"><h1>MAPID Enterprise CRM</h1><p>One workspace for all your services.</p></div></section><section class="login-side"><div class="login-inner">'+brand(c)+loginForm+'<p class="footnote">Fictional records only · Cloud test workspace</p></div></section></div>';
 }
 function shell(content){
  workspaceDirty=false;
@@ -89,7 +89,7 @@ async function render(){
  }
  view='dashboard';await render();
 }
-async function boot(){await acquireTabScope();const p=await api('workspaces');workspaces=p.companies;templates=p.templates;try{me=await api('me')}catch{me=null}try{const v=sessionStorage.getItem('mapid-dev-reload-view');sessionStorage.removeItem('mapid-dev-reload-view');if(me&&v==='second-queue'&&isCallStaff())view=v}catch{}await render();checkDevUpdate()}
+async function boot(){await acquireTabScope();const p=await api('workspaces');workspaces=p.companies;templates=p.templates;try{me=await api('me')}catch{me=null}try{const v=sessionStorage.getItem('mapid-dev-reload-view');sessionStorage.removeItem('mapid-dev-reload-view');if(me&&v==='second-queue'&&isCallStaff())view=v}catch{}await render();}
 async function run(fn){
  if(loading)return;
  invalidateWorkRefresh();loading=true;msg='';bad=false;
@@ -176,7 +176,7 @@ async function checkDevUpdate(){
   location.reload()
  }catch{}finally{devRefreshBusy=false}
 }
-setInterval(checkDevUpdate,3000);
+// No local-development polling in the cloud build.
 
 function setMobileMenu(open){
  const nav=root.querySelector('.sidebar nav'),toggle=root.querySelector('.menu-toggle'),backdrop=root.querySelector('.mobile-menu-backdrop');
@@ -235,6 +235,6 @@ async function refreshAvailability(){
   }
  }catch(err){const state=document.getElementById('availability-sync-state');if(state&&me?.id===account&&view===section)state.textContent='Live status refresh failed · retrying automatically';}finally{refreshingAvailability=false}
 }
-setInterval(refreshAvailability,3000);
+setInterval(()=>{if(!document.hidden)refreshAvailability()},10000);
 window.addEventListener('focus',refreshAvailability);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAvailability()});

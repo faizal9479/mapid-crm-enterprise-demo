@@ -47,4 +47,4 @@ setInterval(async()=>{
  const account=me?.id,active=()=>me?.id===account&&!loading&&((me?.job==='application'&&view==='dashboard')||(deskAdmin()&&view==='application-desk'))&&!root.querySelector('#search')?.value&&!root.querySelector('.sidebar nav.open');
  if(!account||!active()||document.hidden)return;
  try{const data=await api('application-desk/queue');if(active()&&JSON.stringify(data)!==deskQueueSignature)await deskQueue(data)}catch{}
-},5000);
+},10000);

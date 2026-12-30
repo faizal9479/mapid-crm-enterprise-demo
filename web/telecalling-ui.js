@@ -32,7 +32,7 @@ async function refreshWork(){
  }catch(err){if(epoch!==workEpoch||view!==queueView)return;const x=document.getElementById('queue-refresh-state');if(x)x.textContent='Refresh failed; retry.'}finally{workRefreshing=false;if(workRefreshPending&&!loading)queueMicrotask(refreshWork)}
 }
 // Poll shared server on every logged-in tab, including background tabs.
-setInterval(refreshWork,3000);
+setInterval(()=>{if(!document.hidden)refreshWork()},10000);
 
 const callerJob=()=>['caller1','caller2','counsellor'].includes(me?.job);
 const isCallStaff=()=>['caller1','caller2'].includes(me?.job);

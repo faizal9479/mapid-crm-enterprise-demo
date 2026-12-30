@@ -72,10 +72,10 @@ def email(v):
 def j(x):return json.dumps(x,ensure_ascii=False)
 def dec(x):return json.loads(x)
 class Store:
- def __init__(self,db):
+ def __init__(self,db,write=True):
   if isinstance(db,str) and db.startswith(('postgresql://','postgres://')):
    from cloud_store import CloudConnection
-   self.db=CloudConnection(db)
+   self.db=CloudConnection(db,write=write)
   else:self.db=sqlite3.connect(db,timeout=8);self.db.row_factory=sqlite3.Row;self.db.execute('PRAGMA foreign_keys=ON')
  def one(self,q,args=()):return self.db.execute(q,args).fetchone()
  def all(self,q,args=()):return self.db.execute(q,args).fetchall()
@@ -308,13 +308,14 @@ class Handler(BaseHTTPRequestHandler):
    if not path.startswith('/api/'):
     need(method=='GET',405,'Method not allowed');rel='index.html' if path=='/' else path.lstrip('/');file=(ROOT/'web'/rel).resolve();need(file.is_relative_to(ROOT/'web') and file.is_file() and rel.split('/')[0] in ('index.html','app.js','eligibility-ui.js','applications-ui.js','intake-ui.js','telecalling-ui.js','dropdown-ui.js','application-desk-ui.js','style.css','assets'),404,'Not found')
     import mimetypes
-    raw=file.read_bytes();self.send_response(200);self.send_header('Cache-Control','no-store' if rel.split('/')[0]!='assets' else 'private, max-age=3600');self.send_header('Content-Type',mimetypes.guess_type(file.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(raw)));self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");self.end_headers();self.wfile.write(raw);return
+    raw=file.read_bytes();self.send_response(200);self.send_header('Cache-Control','no-store' if rel=='index.html' else 'public, max-age=3600' if rel.startswith('assets/') else 'public, max-age=300');self.send_header('Content-Type',mimetypes.guess_type(file.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(raw)));self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");self.end_headers();self.wfile.write(raw);return
    if method=='POST':
     need(self.headers.get('Origin')==origin,403,'Same origin required');need(self.headers.get('Content-Type','').split(';')[0]=='application/json',415,'JSON required');n=int(self.headers.get('Content-Length',0));need(0<n<=(4400000 if path=='/api/application-desk/upload' else 65536),400,'Invalid request size');b=json.loads(self.rfile.read(n));need(isinstance(b,dict))
    else:b={}
    cookie=SimpleCookie(self.headers.get('Cookie',''));token=cookie.get(cookie_name);token=token.value if token else ''
    public=path in ('/api/workspaces','/api/login','/api/recovery/request','/api/recovery/reset')
-   store=Store(self.server.db)
+   if not public:need(token,401,'Sign in first')
+   store=Store(self.server.db,write=method=='POST')
    try:
     store.db.execute('BEGIN IMMEDIATE' if method=='POST' else 'BEGIN')
     u=None if public else store.actor(token,tab_scope)
