@@ -26,7 +26,8 @@ def finite(v):
   n=float(v)
   return n if math.isfinite(n) else None
  except (TypeError,ValueError):return None
-class ProfileValueError(ValueError):pass
+class ProfileValueError(ValueError):
+ def __init__(self,message,field=None):super().__init__(message);self.field=field
 def validate(data):
  if not isinstance(data,dict) or len(data)>len(EDIT):raise ProfileValueError('Invalid candidate profile')
  out={}
@@ -35,23 +36,23 @@ def validate(data):
   f=EDIT[k];mode=f['mode']
   if v is None or v=='' or v==[]:continue
   if mode=='multi':
-   if not isinstance(v,list) or len(v)>100 or not all(isinstance(x,str) and x in f['options'] for x in v):raise ProfileValueError(f['heading']+': choose valid options')
+   if not isinstance(v,list) or len(v)>100 or not all(isinstance(x,str) and x in f['options'] for x in v):raise ProfileValueError(f['heading']+': choose valid options',k)
   elif k in ('p.gap','p.workYears'):
    n=finite(v)
-   if n is None or n<0 or n>100:raise ProfileValueError(f['heading']+': enter years between 0 and 100')
+   if n is None or n<0 or n>100:raise ProfileValueError(f['heading']+': enter years between 0 and 100',k)
    v=str(int(n)) if n.is_integer() else str(n)
   elif mode=='number':
    n=finite(v);lo=f.get('min');hi=f.get('max')
-   if n is None or isinstance(lo,(int,float)) and n<lo or isinstance(hi,(int,float)) and n>hi:raise ProfileValueError(f['heading']+': enter a valid number within the allowed range')
+   if n is None or isinstance(lo,(int,float)) and n<lo or isinstance(hi,(int,float)) and n>hi:raise ProfileValueError(f['heading']+': enter a valid number within the allowed range',k)
    v=n
   else:
-   if not isinstance(v,str) or len(v)>2000:raise ProfileValueError(f['heading']+': enter a valid value')
-   if mode=='select' and v not in f['options']:raise ProfileValueError(f['heading']+': select an original option')
+   if not isinstance(v,str) or len(v)>2000:raise ProfileValueError(f['heading']+': enter a valid value',k)
+   if mode=='select' and v not in f['options']:raise ProfileValueError(f['heading']+': select an original option',k)
    if mode=='date':
     try:datetime.date.fromisoformat(v)
-    except ValueError:raise ProfileValueError(f['heading']+': enter a valid date')
+    except ValueError:raise ProfileValueError(f['heading']+': enter a valid date',k)
   out[k]=v
- if out.get('p.ieltsLowest',0)>out.get('p.ieltsOverall',9):raise ProfileValueError('Lowest IELTS band cannot exceed overall score')
+ if out.get('p.ieltsLowest',0)>out.get('p.ieltsOverall',9):raise ProfileValueError('Lowest IELTS band cannot exceed overall score','p.ieltsLowest')
  return out
 def evaluate(data,r):
  # Unapproved reference rows must never be evaluated, even if criteria are populated.
@@ -66,7 +67,7 @@ def evaluate(data,r):
  minimum('Bachelor academic percentage',data.get('p.degreePercent'),r.get('Minimum academic %'))
  # Bachelor completion must be explicitly recorded; never infer graduation from marks.
  degree=data.get('p.degreeStatus')
- checks.append(dict(label='Completed bachelor qualification',status='Missing' if not degree else ('Passed' if degree=='Passed (Completed)' else 'Failed'),required='Completed',actual=degree))
+ checks.append(dict(label='Completed bachelor qualification',status='Missing' if not degree or degree=='Unknown' else ('Passed' if degree=='Passed (Completed)' else 'Failed'),required='Completed',actual=degree))
  minimum('IELTS overall',data.get('p.ieltsOverall'),r.get('Minimum IELTS overall'))
  minimum('Lowest IELTS band',data.get('p.ieltsLowest'),r.get('Minimum IELTS each band'))
  try:

@@ -17,7 +17,7 @@ def route(s,u,method,action,b,need,strval,phone,uid,now,j,dec):
  c=u['company_id'];s.access(u,'leads');s.access(u,'eligibility');need(s.company(c)['template']=='education',403,'Education workspace required')
  members=staff_list(s,c)
  if action=='catalog' and method=='GET':
-  return {'fields':E.FIELDS,'extra':E.EXTRA,'staff':members,'actions':ACTIONS,'level2Required':T.REQUIRED,'reviewPolicy':T.review_policy()}
+  return {'fields':E.FIELDS,'extra':E.EXTRA,'staff':members,'actions':ACTIONS,'level2Required':T.REQUIRED,'reviewPolicy':{**T.review_policy(),'eligibilityKeys':T.eligibility_keys(s,c,dec)}}
  need(method=='POST',405,'Method not allowed')
  id=b.get('id');lead=s.scopedlead(u,strval(id)) if id else None
  if lead:

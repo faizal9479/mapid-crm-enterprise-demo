@@ -80,6 +80,21 @@ def required_keys(data):
   v=data.get(c['field'])
   if (E.finite(v) is not None and E.finite(v)>0) if c.get('positive') else (v==c['value']):keys+=c['keys']
  return list(dict.fromkeys(keys))
+# These are the actual inputs read by the executable training rules, not
+# a mandatory complete-profile checklist. Cost inputs are conditional.
+RULE_INPUTS=[('Minimum academic %','p.degreePercent','Bachelor academic percentage'),('Minimum IELTS overall','p.ieltsOverall','IELTS overall'),('Minimum IELTS each band','p.ieltsLowest','Lowest IELTS band'),('Maximum age','p.dob','Age'),('Minimum budget INR','p.maxBudgetINR','Total budget INR'),('Demo annual tuition INR','p.maxTuitionINR','Annual tuition INR')]
+def configured_rules(s,c,dec):
+ overrides={r['rule_id']:dec(r['data']) for r in s.all('SELECT * FROM rule_overrides WHERE company_id=?',(c,))}
+ return [{**r,**overrides.get(r['Rule ID'],{})} for r in E.DEMO_RULES]
+def eligibility_keys(s,c,dec):
+ rules=configured_rules(s,c,dec)
+ return (['p.degreeStatus'] if rules else [])+[k for criterion,k,label in RULE_INPUTS if any(E.finite(r.get(criterion)) is not None for r in rules)]
+def eligibility_missing(s,c,data,dec):
+ mapping={label:k for _,k,label in RULE_INPUTS};mapping['Completed bachelor qualification']='p.degreeStatus'
+ pending={mapping[x['label']] for r in configured_rules(s,c,dec) for x in E.evaluate(data,r)['checks'] if x['status']=='Missing' and x['label'] in mapping}
+ # The original profile may explicitly report an unknown degree outcome.
+ if 'unknown' in str(data.get('p.degreeStatus','')).lower():pending.add('p.degreeStatus')
+ return [{'key':k,'label':FIELDMAP[k]['heading']} for k in eligibility_keys(s,c,dec) if k in pending]
 def missing_fields(data):
  return [{'key':k,'label':FIELDMAP[k]['heading']} for k in required_keys(data) if data.get(k) is None or data.get(k)=='' or data.get(k)==[] or (isinstance(data.get(k),str) and not data[k].strip()) or (k in UNKNOWN_BLOCKERS and 'unknown' in str(data.get(k)).lower())]
 CHECKABLE=set(E.EDIT)|{'c.name','c.phone','c.source'}
@@ -99,7 +114,7 @@ def save_checks(s,u,lead,data,checks,need,uid,now,j,dec):
  values=values_for_checks(lead,data);c=u['company_id'];id=lead['id'];prior=field_checks(s,u,lead,data,dec)
  for k,status in checks.items():
   v=values.get(k)
-  need(status!='confirmed' or (v is not None and v!='' and v!=[] and (not isinstance(v,str) or bool(v.strip()))),400,'Enter a value before confirming '+FIELDMAP[k]['heading'])
+  need(status!='confirmed' or (v is not None and v!='' and v!=[] and (not isinstance(v,str) or bool(v.strip()))),400,'Enter a value before confirming '+FIELDMAP[k]['heading'],k)
   if status==prior.get(k,'not_checked'):continue
   if status=='not_checked':s.db.execute('DELETE FROM field_verifications WHERE company_id=? AND lead_id=? AND actor=? AND field=?',(c,id,u['id'],k))
   else:s.db.execute('INSERT INTO field_verifications VALUES(?,?,?,?,?,?,?) ON CONFLICT(company_id,lead_id,actor,field) DO UPDATE SET status=excluded.status,value=excluded.value,at=excluded.at',(c,id,u['id'],k,status,j(v),now()))
@@ -130,11 +145,15 @@ def get_review(s,u,lead,data,pv,dec):
  saved=s.one('SELECT * FROM call_reviews WHERE company_id=? AND lead_id=? AND actor=? AND lead_version=? AND profile_version=? ORDER BY at DESC,rowid DESC LIMIT 1',(c,id,u['id'],lead['version'],pv))
  minimal=job(s,u) in ('caller1','caller2') and work_for(s,c,lead)['phase']=='second'
  service=service_interest(s,c,id,dec)
- missing=([{'key':'service','label':'Interested service(s)'}] if service['interest']!='Interested' or not service['services'] else []) if minimal else missing_fields(data)
- unchecked=[] if minimal else unchecked_required(s,u,lead,data,dec)
+ profile_missing=[] if minimal else missing_fields(data)
+ profile_unchecked=[] if minimal else unchecked_required(s,u,lead,data,dec)
+ keys=[] if minimal else eligibility_keys(s,c,dec)
+ missing=([{'key':'service','label':'Interested service(s)'}] if service['interest']!='Interested' or not service['services'] else []) if minimal else eligibility_missing(s,c,data,dec)
+ checked=field_checks(s,u,lead,data,dec) if not minimal else {}
+ unchecked=[{'key':k,'label':FIELDMAP[k]['heading']} for k in keys if checked.get(k)!='confirmed' and k not in {x['key'] for x in missing}]
  partial=bool(saved and not minimal and any(x.get('partial') is True for x in dec(saved['results'])))
  saved=saved if partial or (not unchecked and not missing) else None
- return {'baseline':bool(row),'baselineValues':base,'unchecked':unchecked,'changes':changes,'added':added,'missing':missing,'required':['c.name','c.phone','c.source','service'] if minimal else required_keys(data),'verified':bool(saved) and not partial,'partial':partial,'results':dec(saved['results']) if saved else [],'notes':saved['notes'] if saved else ''}
+ return {'baseline':bool(row),'baselineValues':base,'unchecked':unchecked,'changes':changes,'added':added,'missing':missing,'required':['c.name','c.phone','c.source','service'] if minimal else keys,'profileMissing':profile_missing,'profileUnchecked':profile_unchecked,'verified':bool(saved) and not partial,'partial':partial,'results':dec(saved['results']) if saved else [],'notes':saved['notes'] if saved else ''}
 def work_rows(s,c,owner=None):
  # Ownership is retained for bookkeeping; active Second Calls are shared by call staff.
  query="""SELECT l.id,l.owner,l.stage,j.job,w.opened_at,w.assigned_at, CASE WHEN COALESCE(w.phase,'')<>'' THEN w.phase WHEN j.job='counsellor' THEN 'counselling' WHEN j.job='caller2' OR l.stage='Qualified' THEN 'second' ELSE 'first' END phase,
@@ -272,16 +291,16 @@ def confirmation_snapshot(s,u,lead,data,pv,dec,need,now):
  permitted={'c.name','c.phone','c.email','c.initialCountries','c.initialPrograms','p.whatsapp','p.native','p.district','p.residence','p.address','p.nationality','p.dob','p.gender'}
  permitted|={k for k in FIELDMAP if k.startswith(('p.sslc','p.plusTwo','p.degree','p.masters','p.diploma','p.ielts','p.german'))}
  permitted|={'p.gap','p.gapReason','p.workYears','p.workDetails','p.emi','p.moi','p.otherTest','p.course','p.intakeMonths','p.intakeYear','p.university','c.initialServices','e.abroadStudies','e.abroadJob','e.employment','e.jobLocation'}
- partial=review['partial']
+ partial=review['partial'] or bool(review.get('profileMissing') or review.get('profileUnchecked'))
  fields=[{'label':FIELDMAP[k]['heading'],'value':show_value(values[k]),'status':'Confirmed by counsellor' if checks.get(k)=='confirmed' else 'Provided · not verified'} for k in FIELDMAP if k in permitted and k in values and values[k] not in (None,'',[]) and (partial or checks.get(k)=='confirmed')]
- pending=list(dict.fromkeys([r['label'] for r in review['missing']+review['unchecked']])) if partial else []
+ pending=list(dict.fromkeys([r['label'] for r in review['missing']+review['unchecked']+review.get('profileMissing',[])+review.get('profileUnchecked',[])])) if partial else []
  # Phone target is never inferred from country of residence.
- out={'reference':id[:8].upper()+'-V'+str(pv),'name':lead['name'],'reviewer':reviewer['name'],'verifiedAt':india_stamp(sr['at']),'services':service_interest(s,c,id,dec)['services'],'recipient':data.get('p.whatsapp') or lead['phone'],'fields':fields,'partial':partial,'pending':pending,'disclaimer':('Partial counselling record. Unverified or unavailable details remain pending; no eligibility determination has been made. ' if partial else 'Candidate-provided details manually cross-checked during counselling. ')+'This does not authenticate certificates, approve admission, eligibility or visas. Please report corrections before proceeding.'}
+ out={'reference':id[:8].upper()+'-V'+str(pv),'name':lead['name'],'reviewer':reviewer['name'],'verifiedAt':india_stamp(sr['at']),'services':service_interest(s,c,id,dec)['services'],'recipient':data.get('p.whatsapp') or lead['phone'],'fields':fields,'partial':partial,'pending':pending,'disclaimer':('Partial counselling record. Unverified or unavailable details remain pending; training eligibility results are not an admission decision. ' if partial else 'Candidate-provided details manually cross-checked during counselling. ')+'This does not authenticate certificates, approve admission, eligibility or visas. Please report corrections before proceeding.'}
  s.db.execute('INSERT INTO counselling_confirmations VALUES(?,?,?,?,?,?,?) ON CONFLICT(company_id,lead_id,lead_version,profile_version) DO UPDATE SET actor=excluded.actor,snapshot=excluded.snapshot,created=excluded.created',(c,id,lead['version'],pv,owner,json.dumps(out,ensure_ascii=False),now()))
  return out
 def confirmation_files(out):
  import base64,textwrap
- partial=out.get('partial',False);title='Partial counselling summary' if partial else 'Counselling confirmation'
+ partial=out.get('partial',False);title='Application document summary' if out.get('application') else 'Partial counselling summary' if partial else 'Counselling confirmation'
  message='MAPID | '+title+'\nDear '+out['name']+',\n'+('Here are the available details collected so far. Some information is still pending verification.' if partial else 'We have cross-checked the details you shared.')+'\nReference: '+out['reference']+'\nServices: '+', '.join(out['services'])+'\nPrepared by: '+out['reviewer']+'\n'+out['verifiedAt']+'\n'
  for f in out['fields']:
   detail=f['label']+': '+f['value']+(' ('+f['status']+')' if partial else '')+'\n'
@@ -307,7 +326,7 @@ def confirmation_files(out):
   kids=[]
   for start in range(0,len(encoded),43):
    page=4+len(kids)*2;stream=page+1;kids.append(str(page)+' 0 R')
-   commands=[b'0.06 0.15 0.27 rg 0 804 595 38 re f',b'BT /F1 12 Tf 1 1 1 rg 40 816 Td (MAPID - COUNSELLING SUMMARY) Tj ET',b'BT /F1 10 Tf 0.1 0.18 0.27 rg 40 778 Td 16 TL']
+   commands=[b'0.06 0.15 0.27 rg 0 804 595 38 re f',(b'BT /F1 12 Tf 1 1 1 rg 40 816 Td (MAPID - APPLICATION SUMMARY) Tj ET' if out.get('application') else b'BT /F1 12 Tf 1 1 1 rg 40 816 Td (MAPID - COUNSELLING SUMMARY) Tj ET'),b'BT /F1 10 Tf 0.1 0.18 0.27 rg 40 778 Td 16 TL']
    for line in encoded[start:start+43]:
     safe=line.replace(b'\\',b'\\\\').replace(b'(',b'\\(').replace(b')',b'\\)')
     commands.append(b'('+safe+b') Tj T*')
@@ -557,26 +576,34 @@ def route(s,u,method,action,b,need,strval,uid,now,j,dec,phone):
   need(role in ('caller2','counsellor'),403,'Reviewer required');need(role=='caller2' or not service_interest(s,c,id,dec)['services'] or any(x in ('Study Abroad','Overseas Jobs') for x in service_interest(s,c,id,dec)['services']),409,'Academic validation does not apply to this service')
   need(type(b.get('version')) is int and b['version']==lead['version'] and type(b.get('profileVersion')) is int and b['profileVersion']==pv,409,'Record changed; reload')
   review=get_review(s,u,lead,data,pv,dec)
-  mode=b.get('mode','full');need(mode in ('full','partial'),400,'Choose full or partial verification')
+  mode=b.get('mode','full');need(mode in ('full','partial','auto'),400,'Choose full, partial or available-information review')
   need(mode=='full' or role=='counsellor',403,'Only counsellors can save partial verification')
+  if mode=='auto':
+   has_call=s.one("SELECT 1 FROM call_records WHERE company_id=? AND lead_id=? AND actor=? AND direction IN('Incoming','Outgoing')",(c,id,u['id']))
+   mode='partial' if review['missing'] or review['unchecked'] or not has_call else 'full'
   if mode=='full':
-   need(not review['missing'],409,'Complete all applicable mandatory fields before verification')
-   need(not review['unchecked'],409,'Manually confirm all applicable mandatory fields first')
-  need(b.get('confirmed') is True,400,'Confirm candidate cross-check')
-  if mode=='full':need(s.one("SELECT 1 FROM call_records WHERE company_id=? AND lead_id=? AND actor=? AND direction IN('Incoming','Outgoing')",(c,id,u['id'])),409,'Record your Level 2 call first')
+   need(not review['missing'],409,'Provide the minimum information used by the configured eligibility rules, or use the available-information check',review['missing'][0]['key'] if review['missing'] else None)
+   need(not review['unchecked'],409,'Confirm the available eligibility inputs, or use the available-information check',review['unchecked'][0]['key'] if review['unchecked'] else None)
+  need(b.get('confirmed') is True,400,'Confirm candidate cross-check','confirmed')
+  if mode=='full':need(s.one("SELECT 1 FROM call_records WHERE company_id=? AND lead_id=? AND actor=? AND direction IN('Incoming','Outgoing')",(c,id,u['id'])),409,'Record your call first','call-record')
   notes=strval(b.get('notes'),1000)
   if role=='caller2':
    save_checks(s,u,lead,data,{k:'confirmed' for k in ('c.name','c.phone','c.source')},need,uid,now,j,dec)
    s.db.execute('INSERT INTO call_reviews VALUES(?,?,?,?,?,?,?,?,?,?)',(uid(),c,id,u['id'],lead['version'],pv,notes,j(review['changes']),j([]),now()));s.log(u,'Level 2 minimum cross-check completed',id);return {'ok':True}
-  if mode=='partial':
-   result=[{'partial':True,'country':'—','programme':'Information incomplete','status':'Pending verification'}]
-   s.db.execute('INSERT INTO call_reviews VALUES(?,?,?,?,?,?,?,?,?,?)',(uid(),c,id,u['id'],lead['version'],pv,notes,j(review['changes']),j(result),now()))
-   s.log(u,'Partial counselling review saved; eligibility pending',id);return {'ok':True,'partial':True}
-  # Same executable training rules as the existing eligibility workspace.
+  # Partial and full reviews use the same approved-for-training-only rules.
+  # A provisional result NEVER changes individual field verification or claims admission.
   overrides={r['rule_id']:dec(r['data']) for r in s.all('SELECT * FROM rule_overrides WHERE company_id=?',(c,))}
   results=[]
   for original in E.DEMO_RULES:
-   r={**original,**overrides.get(original['Rule ID'],{})};results.append(dict(id=r['Rule ID'],country=r['Country'],programme=r['Programme / pathway'],**E.evaluate(data,r)))
+   r={**original,**overrides.get(original['Rule ID'],{})};result=dict(id=r['Rule ID'],country=r['Country'],programme=r['Programme / pathway'],**E.evaluate(data,r))
+   if mode=='partial':
+    result['partial']=True;result['trainingStatus']=result['status']
+    result['status']={'Eligible (test)':'Provisional · criteria met (unverified)','Not eligible':'Provisional · criterion not met','Insufficient information':'Insufficient information · pending','Manual review required':'Provisional · manual review required'}.get(result['status'],'Provisional · pending verification')
+   results.append(result)
+  if mode=='partial':
+   if not results:results=[{'partial':True,'country':'—','programme':'No configured training rules','status':'Pending verification','checks':[]}]
+   s.db.execute('INSERT INTO call_reviews VALUES(?,?,?,?,?,?,?,?,?,?)',(uid(),c,id,u['id'],lead['version'],pv,notes,j(review['changes']),j(results),now()))
+   s.log(u,'Partial counselling review saved; provisional training eligibility evaluated',id);return {'ok':True,'partial':True,'results':results}
   s.db.execute('INSERT INTO call_reviews VALUES(?,?,?,?,?,?,?,?,?,?)',(uid(),c,id,u['id'],lead['version'],pv,notes,j(review['changes']),j(results),now()));s.log(u,'Counsellor cross-check and training eligibility completed',id)
   return {'ok':True}
  if action=='handoff':

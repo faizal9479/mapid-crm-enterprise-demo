@@ -328,3 +328,32 @@
 @media print{.crm-dropdown-popup,.multi-popup{display:none!important}}
 
 .crm-select-trigger[hidden]{display:none!important}
+
+/* Application desk: accessible two-stage document workflow */
+.desk-steps,.desk-actions,.desk-overview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.desk-steps>button{flex:1;min-width:150px;min-height:44px}
+.desk-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;margin-top:16px}
+.desk-doc{border:1px solid #dce4ee;border-radius:12px;padding:14px;background:#fff;min-width:0;display:flex;flex-direction:column;gap:9px}
+.desk-present{border-color:#8fc8a7;background:#f5fbf7}
+.desk-doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.desk-state,.desk-overview span{border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.desk-good{color:#14643b;background:#e1f3e8}.desk-warn{color:#95510d;background:#fff2da}
+.desk-filename{overflow-wrap:anywhere;font-size:13px;margin:0}
+.desk-upload{display:grid;gap:8px}.desk-upload input{width:100%;max-width:100%;min-width:0}
+.desk-add{margin-top:14px;border:1px dashed #8ca3bd;padding:12px;border-radius:10px}
+.desk-share-files{display:grid;gap:7px;margin:12px 0}.desk-share-files label,.desk-consent{display:flex!important;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.desk-share-files input,.desk-consent input{width:18px!important;height:18px!important;min-width:18px;flex-shrink:0}
+@media(max-width:520px){.desk-steps>button{min-width:0;font-size:12px}.desk-doc{padding:12px}.desk-actions button{flex:1;min-height:44px}.desk-doc-head strong{overflow-wrap:anywhere}}
+
+/* Update 45: pending details are not errors. */
+.field-pending .required-mark{color:#95621e;font-size:11px;font-weight:600}
+.field-pending .field-caption{color:inherit}
+
+/* Update 48: precise field errors and section navigation */
+.profile-validation-error{border:1px solid #be4242!important;border-radius:8px;padding:8px;background:#fff2f2!important;scroll-margin-top:110px}
+.profile-validation-error .field-caption,.profile-validation-note,.profile-error-link{color:#a52d2d!important}
+.profile-validation-error [data-profile-error-control],.profile-validation-error .crm-select-trigger[aria-invalid=true]{border-color:#c64545!important;outline-color:#c64545}
+.profile-validation-note{font-size:12px;font-weight:600;display:block;margin-top:4px}
+.profile-error-section{border-color:#d66a6a!important;scroll-margin-top:100px}
+.profile-error-summary{padding:12px;border:1px solid #dc9b9b;border-radius:8px;background:#fff0f0;color:#942d2d;margin:10px 0;font-weight:600}
+.profile-error-link{border:0;background:transparent;padding:5px 0;text-align:left;text-decoration:underline;white-space:normal;cursor:pointer}

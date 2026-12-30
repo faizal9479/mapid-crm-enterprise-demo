@@ -35,3 +35,17 @@ The original local CRM and its SQLite file MUST NOT be copied into this project.
   controlled test number. No automatic client messages.
 - 22 local workflow tests and a WSGI mock-storage smoke test passed. Actual
   PostgreSQL, Vercel build, client URL, concurrency, mobile UI require live QA.
+
+## Update 44 - Application document desk
+Two stages: private candidate files and country checklist. Destination presets
+are suggestions only; staff must confirm the actual institution requirements.
+Received files are not verified. Required files need another administrator's
+review before office/payment handoff. Custom requirements belong to the case.
+Manager requests are recorded in the admin queue, not sent externally.
+The share package uses the previous customer-facing counselling summary plus
+current recorded values and selected PDF/image files. Combined output is bounded
+to demo size limits; originals remain available separately. Non-Western text
+is preserved in the TXT if the portable PDF cannot render it. WhatsApp opens a
+draft only; staff must attach the downloaded file and send manually.
+No real documents should be uploaded to this demo. Production requires private
+object storage, encryption/key management, retention policy and malware scanning.

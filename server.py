@@ -54,8 +54,8 @@ def send_recovery_mail(recipient,code):
 def now():return int(time.time())
 class Error(Exception):
  def __init__(self,status,msg,field=None):self.status=status;self.msg=msg;self.field=field
-def need(c,s=400,m='Invalid request'):
- if not c:raise Error(s,m)
+def need(c,s=400,m='Invalid request',field=None):
+ if not c:raise Error(s,m,field)
 def strval(v,n=100):
  need(isinstance(v,str) and 0<len(v.strip())<=n and not any(ord(c)<32 for c in v),400,'Invalid text');return v.strip()
 def password(v):
@@ -334,7 +334,7 @@ class Handler(BaseHTTPRequestHandler):
   except sqlite3.OperationalError as ex:
    self.send(409 if 'locked' in str(ex).lower() else 500,{'error':'Database busy; retry safely' if 'locked' in str(ex).lower() else 'Local database error'})
   except sqlite3.IntegrityError:self.send(409,{'error':'Duplicate or conflicting record'})
-  except E.ProfileValueError as e:self.send(400,{'error':str(e)})
+  except E.ProfileValueError as e:self.send(400,{'error':str(e),**({'field':e.field} if e.field else {})})
   except (ValueError,TypeError,KeyError):self.send(400,{'error':'Invalid request or profile field value'})
   except Exception:self.send(500,{'error':'Local server error'})
  def do_GET(self):self.handle_request('GET')

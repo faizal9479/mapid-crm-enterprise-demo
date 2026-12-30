@@ -491,7 +491,7 @@ class TelecallingTest(IntakeTest):
   req('telecalling/confirmation',{'id':id},caller,status=404)
   req('telecalling/record',{'id':id,'profileVersion':d['profileVersion'],'direction':'Outgoing','outcome':'Connected','status':E.EDIT['c.status']['options'][0],'followup':'','note':'Private call note','answers':{}})
   d=req('telecalling/detail',{'id':id})
-  data={**d['profile'],'p.degreeStatus':'Passed (Completed)','p.mastersStatus':'Not Studied','p.diplomaStatus':'Not Studied','p.plusTwoStatus':'Not Passed','p.sslcStatus':'Not Passed','p.gap':'0','p.workYears':'0','p.ielts':'Not Attended','p.germanStatus':'Not Started','p.otherTest':'No Other Test Taken','p.address':'Synthetic street address','p.whatsapp':'+919000009901','c.email':'fixture@example.invalid','p.dob':'1998-01-01'}
+  data={**d['profile'],'p.degreeStatus':'Passed (Completed)','p.mastersStatus':'Not Studied','p.diplomaStatus':'Not Studied','p.plusTwoStatus':'Not Passed','p.sslcStatus':'Not Passed','p.gap':'0','p.workYears':'0','p.ielts':'Result Available','p.ieltsBand':E.EDIT['p.ieltsBand']['options'][0],'p.ieltsOverall':7,'p.ieltsLowest':6,'p.germanStatus':'Not Started','p.otherTest':'No Other Test Taken','p.address':'Synthetic street address','p.whatsapp':'+919000009901','c.email':'fixture@example.invalid','p.dob':'1998-01-01'}
   def sample(k):
    f=E.EDIT[k];m=f['mode'];o=f['options']
    return [o[0]] if m=='multi' else o[0] if o else 70 if m=='number' else 'Test detail'
@@ -521,6 +521,14 @@ class TelecallingTest(IntakeTest):
   req('telecalling/admin-export',{'from':'2026-01-02','to':'2026-01-01'},a,status=400)
   self.assertEqual(req('telecalling/admin-export',{'from':'2000-01-01','to':'2000-01-02'},a)['count'],0)
   self.assertTrue(req('telecalling/detail',{'id':id},a)['verifiedFields'])
+  # Remove unrelated profile fields, retain only configured eligibility inputs.
+  d=req('telecalling/detail',{'id':id})
+  minimum=set(d['review']['required']);self.assertIn('p.degreePercent',minimum);self.assertNotIn('p.nationality',minimum);self.assertNotIn('p.plusTwoEnglish',minimum)
+  reduced={k:v for k,v in d['profile'].items() if k in minimum or k in ('c.status','c.category','c.initialServices','c.initialCountries')}
+  req('intake/save',{'id':id,'name':d['lead']['name'],'phone':d['lead']['phone'],'source':d['lead']['source'],'leadVersion':d['lead']['version'],'profileVersion':d['profileVersion'],'data':reduced,'checks':{k:'confirmed' for k in minimum}})
+  d=req('telecalling/detail',{'id':id});self.assertFalse(d['review']['missing']);self.assertFalse(d['review']['unchecked']);self.assertTrue(d['review']['profileMissing'])
+  req('telecalling/verify',{'id':id,'version':d['lead']['version'],'profileVersion':d['profileVersion'],'confirmed':True,'notes':'Minimum inputs confirmed'})
+  d=req('telecalling/detail',{'id':id});self.assertTrue(d['review']['verified']);report=req('telecalling/confirmation',{'id':id});self.assertTrue(report['partial'])
   req('telecalling/complete',{'id':id,'version':d['lead']['version'],'profileVersion':d['profileVersion'],'outcome':'ready'})
   self.assertEqual(req('telecalling/confirmation',{'id':id})['reference'],report['reference'])
 
@@ -541,11 +549,16 @@ class TelecallingTest(IntakeTest):
   req('intake/save',{'id':id,'name':d['lead']['name'],'phone':d['lead']['phone'],'source':d['lead']['source'],'leadVersion':d['lead']['version'],'profileVersion':d['profileVersion'],'data':data,'checks':{'p.degreeStatus':'confirmed','p.degree':'confirmed','p.address':'not_provided'}})
   d=req('telecalling/detail',{'id':id})
   review={'id':id,'version':d['lead']['version'],'profileVersion':d['profileVersion'],'confirmed':True,'notes':'Private internal note'}
-  req('telecalling/verify',review,status=409)
+  blocked=req('telecalling/verify',review,status=409);self.assertEqual(blocked['field'],'p.degreePercent')
+  invalid=req('eligibility/evaluate',{'id':id,'data':{'p.ieltsOverall':5,'p.ieltsLowest':7}},status=400);self.assertEqual(invalid['field'],'p.ieltsLowest')
   req('telecalling/confirmation',{'id':id},status=409)
   req('telecalling/verify',{**review,'mode':'partial','confirmed':False},status=400)
-  self.assertTrue(req('telecalling/verify',{**review,'mode':'partial'})['partial'])
+  checked=req('telecalling/verify',{**review,'mode':'auto'})
+  self.assertTrue(checked['partial']);self.assertEqual(len(checked['results']),len(E.DEMO_RULES))
+  self.assertTrue(all(x['partial'] and x.get('checks') for x in checked['results']))
+  self.assertTrue(any(x['trainingStatus']=='Insufficient information' for x in checked['results']))
   d=req('telecalling/detail',{'id':id});self.assertTrue(d['review']['partial']);self.assertFalse(d['review']['verified'])
+  self.assertTrue(d['review']['missing']);self.assertTrue(d['review']['profileUnchecked']);self.assertEqual(d['review']['results'],checked['results'])
   report=req('telecalling/confirmation',{'id':id});self.assertTrue(report['partial']);self.assertIn('BCom',report['text']);self.assertIn('Example partial address',report['text']);self.assertIn('Pending',report['message'].title());self.assertTrue(report['pending'])
   self.assertEqual(report['recipient'],'+919000009908');self.assertNotIn('Private internal note',report['text']);self.assertTrue(base64.b64decode(report['pdf']).startswith(b'%PDF-1.4'))
   self.assertTrue(req('telecalling/complete',{'id':id,'version':d['lead']['version'],'profileVersion':d['profileVersion'],'outcome':'ready'})['partial'])
@@ -597,5 +610,23 @@ class TelecallingTest(IntakeTest):
    post('application-desk/review',b,a)
    self.assertTrue(post('application-desk/download',{'id':id,'doc':key},s1)['content'])
    post('application-desk/download',{'id':id,'doc':key},s2,404)
+  d=detail();post('application-desk/save',{'id':id,'version':d['case']['version'],'status':'ready'},s1,409)
+  post('application-desk/destination',{'id':id,'version':d['case']['version'],'country':'USA','confirmed':False},s1)
+  d=detail();self.assertEqual(d['destination']['country'],'USA');self.assertTrue(any('I-20' in x['label'] for x in d['documents']))
+  self.assertEqual(next(x for x in d['documents'] if x['doc_key']=='passport')['status'],'Verified')
+  post('application-desk/add-document',{'id':id,'version':d['case']['version'],'label':'Licence','required':True},s1)
+  d=detail();key=next(x['doc_key'] for x in d['documents'] if x['label']=='Licence')
+  post('application-desk/request',{'id':id,'version':d['case']['version'],'doc':key},s1,400)
+  post('application-desk/request',{'id':id,'version':d['case']['version'],'doc':key,'sent':True},s1)
+  self.assertEqual(next(r for r in queue(a) if r['lead_id']==id)['requested'],1)
+  d=detail();post('application-desk/upload',{'id':id,'version':d['case']['version'],'doc':key,'filename':'licence.pdf','content':base64.b64encode(sample_pdf('Fictional')).decode()},s1)
+  d=detail();post('application-desk/review',{'id':id,'version':d['case']['version'],'doc':key,'status':'Verified'},a)
+  d=detail();post('application-desk/destination',{'id':id,'version':d['case']['version'],'country':'USA','confirmed':True},s1)
+  post('application-desk/share',{'id':id,'documents':[key],'consent':True},s2,404)
+  shared=post('application-desk/share',{'id':id,'documents':[key],'consent':True},s1)
+  self.assertTrue(shared['combined'],shared.get('warning'));self.assertIn('Licence',shared['text'])
+  from pypdf import PdfReader
+  import io
+  self.assertGreaterEqual(len(PdfReader(io.BytesIO(base64.b64decode(shared['pdf']))).pages),2)
   d=detail();post('application-desk/save',{'id':id,'version':d['case']['version'],'status':'ready'},s1);self.assertEqual(detail()['case']['status'],'ready')
   post('application-desk/sync',{});self.assertEqual(len([r for r in queue(a) if r['lead_id'] in ids]),2)
