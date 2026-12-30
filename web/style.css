@@ -357,3 +357,8 @@
 .profile-error-section{border-color:#d66a6a!important;scroll-margin-top:100px}
 .profile-error-summary{padding:12px;border:1px solid #dc9b9b;border-radius:8px;background:#fff0f0;color:#942d2d;margin:10px 0;font-weight:600}
 .profile-error-link{border:0;background:transparent;padding:5px 0;text-align:left;text-decoration:underline;white-space:normal;cursor:pointer}
+
+/* Update 49: application collection and checklist */
+.desk-missing{border-color:#e5a4a4;background:#fff6f6}.desk-missing .desk-state{color:#a42626;background:#fbe2e2}.desk-package-files{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.desk-package-files button{overflow-wrap:anywhere;max-width:100%}
+
+.desk-collection-group{border:1px solid #dce4ee;border-radius:12px;padding:12px;margin-top:12px}.desk-collection-group>summary{cursor:pointer;font-weight:700}.desk-collection-group>summary .doc-sub{display:inline;margin-left:8px;font-weight:400}

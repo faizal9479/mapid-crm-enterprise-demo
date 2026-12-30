@@ -611,11 +611,27 @@ class TelecallingTest(IntakeTest):
    self.assertTrue(post('application-desk/download',{'id':id,'doc':key},s1)['content'])
    post('application-desk/download',{'id':id,'doc':key},s2,404)
   d=detail();post('application-desk/save',{'id':id,'version':d['case']['version'],'status':'ready'},s1,409)
-  post('application-desk/destination',{'id':id,'version':d['case']['version'],'country':'USA','confirmed':False},s1)
+  post('application-desk/collection-complete',{'id':id,'version':d['case']['version']},s1)
+  d=detail();self.assertEqual(d['collection']['completed'],1)
+  # Use a collected transcript for the later country checklist, no duplicate.
+  post('application-desk/upload',{'id':id,'version':d['case']['version'],'doc':'transcript','filename':'transcript.pdf','content':base64.b64encode(sample_pdf('Fictional transcript')).decode()},s1)
+  d=detail();self.assertEqual(d['collection']['completed'],0)
+  post('application-desk/destination',{'id':id,'version':d['case']['version'],'country':'USA','institution':'Fictional University','source':'Fictional checklist 2027','confirmed':False},s1)
+  d=detail();transcripts=[x for x in d['documents'] if x['label']=='Official academic transcript' and x['checklist']]
+  self.assertEqual(len(transcripts),1);self.assertEqual(transcripts[0]['status'],'Received')
+  from PIL import Image
+  import io
+  image=io.BytesIO();Image.new('RGB',(100,60),'white').save(image,format='PNG');image_raw=image.getvalue()
+  post('application-desk/upload',{'id':id,'version':d['case']['version'],'doc':'photo','filename':'photo.png','content':base64.b64encode(image_raw).decode()},s1)
+  post('application-desk/download',{'id':id,'doc':'photo','reviewedCopy':True},s1,409)
+  d=detail();post('application-desk/review',{'id':id,'version':d['case']['version'],'doc':'photo','status':'Verified'},a)
+  copy=post('application-desk/download',{'id':id,'doc':'photo','reviewedCopy':True},s1);self.assertTrue(copy['filename'].startswith('MAPID-reviewed-'))
+  self.assertGreater(Image.open(io.BytesIO(base64.b64decode(copy['content']))).height,60)
+  self.assertEqual(base64.b64decode(post('application-desk/download',{'id':id,'doc':'photo'},s1)['content']),image_raw)
   d=detail();self.assertEqual(d['destination']['country'],'USA');self.assertTrue(any('I-20' in x['label'] for x in d['documents']))
   self.assertEqual(next(x for x in d['documents'] if x['doc_key']=='passport')['status'],'Verified')
-  post('application-desk/add-document',{'id':id,'version':d['case']['version'],'label':'Licence','required':True},s1)
-  d=detail();key=next(x['doc_key'] for x in d['documents'] if x['label']=='Licence')
+  post('application-desk/add-document',{'id':id,'version':d['case']['version'],'label':'Professional licence','required':True},s1)
+  d=detail();key=next(x['doc_key'] for x in d['documents'] if x['label']=='Professional licence')
   post('application-desk/request',{'id':id,'version':d['case']['version'],'doc':key},s1,400)
   post('application-desk/request',{'id':id,'version':d['case']['version'],'doc':key,'sent':True},s1)
   self.assertEqual(next(r for r in queue(a) if r['lead_id']==id)['requested'],1)
@@ -623,8 +639,8 @@ class TelecallingTest(IntakeTest):
   d=detail();post('application-desk/review',{'id':id,'version':d['case']['version'],'doc':key,'status':'Verified'},a)
   d=detail();post('application-desk/destination',{'id':id,'version':d['case']['version'],'country':'USA','confirmed':True},s1)
   post('application-desk/share',{'id':id,'documents':[key],'consent':True},s2,404)
-  shared=post('application-desk/share',{'id':id,'documents':[key],'consent':True},s1)
-  self.assertTrue(shared['combined'],shared.get('warning'));self.assertIn('Licence',shared['text'])
+  shared=post('application-desk/share',{'id':id,'documents':[key,'photo'],'consent':True},s1)
+  self.assertTrue(shared['combined'],shared.get('warning'));self.assertIn('Professional licence',shared['text'])
   from pypdf import PdfReader
   import io
   self.assertGreaterEqual(len(PdfReader(io.BytesIO(base64.b64decode(shared['pdf']))).pages),2)
